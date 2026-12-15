@@ -16,6 +16,6 @@ spring.sql.init.continue-on-error=true
 spring.jpa.defer-datasource-initialization=true
 
 # Configuração de Segurança (JWT)
-# estes arquivos estão em src/main/resources
+# gere estes arquivos em src/main/resources (veja o README); não commite
 jwt.public.key=classpath:app.pub
 jwt.private.key=classpath:app.key

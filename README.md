@@ -30,7 +30,14 @@ Antes de rodar o projeto, você precisa configurar as variáveis de ambiente e a
    
 4. Edite o arquivo e coloque a senha do seu banco local em spring.datasource.password.
 
-5. **Rodando a aplicação:**
+5. **Gerando as chaves JWT:**
+   As chaves que assinam os tokens de login não ficam no repositório. Cada pessoa gera as suas, e elas nunca devem ser commitadas. Na pasta do backend, execute (no Windows, use o Git Bash, que já inclui o OpenSSL):
+   ```bash
+   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out src/main/resources/app.key
+   openssl rsa -in src/main/resources/app.key -pubout -out src/main/resources/app.pub
+   ```
+
+6. **Rodando a aplicação:**
     Volte para a raiz do backend e execute:
      ```bash
      ./mvnw spring-boot:run
